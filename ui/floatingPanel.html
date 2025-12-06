@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaControl - Floating Panel</title>
+  <link rel="stylesheet" href="../styles/floatingPanel.css">
+</head>
+<body>
+  <div id="novacontrol-floating-panel" class="floating-panel">
+    <!-- Header (draggable area) -->
+    <div class="panel-header" id="panelHeader">
+      <span class="panel-title">🎬 NovaControl</span>
+      <div class="panel-actions">
+        <button class="panel-btn minimize-btn" id="minimizeBtn" title="Küçült">_</button>
+        <button class="panel-btn close-btn" id="closeBtn" title="Kapat">×</button>
+      </div>
+    </div>
+
+    <!-- Panel Content -->
+    <div class="panel-content" id="panelContent">
+      <!-- Speed Control -->
+      <div class="control-group">
+        <label class="control-label">
+          <span>Hız</span>
+          <span class="control-value" id="floatSpeedValue">1.0x</span>
+        </label>
+        <div class="control-input">
+          <button class="quick-btn" id="speedDecBtn">-</button>
+          <input type="range" id="floatSpeedSlider" min="0.1" max="10" step="0.1" value="1.0" class="compact-slider">
+          <button class="quick-btn" id="speedIncBtn">+</button>
+        </div>
+      </div>
+
+      <!-- Volume Control -->
+      <div class="control-group">
+        <label class="control-label">
+          <span>Ses</span>
+          <span class="control-value" id="floatVolumeValue">100%</span>
+        </label>
+        <div class="control-input">
+          <button class="quick-btn" id="volumeDecBtn">-</button>
+          <input type="range" id="floatVolumeSlider" min="0" max="10" step="0.5" value="1" class="compact-slider">
+          <button class="quick-btn" id="volumeIncBtn">+</button>
+        </div>
+      </div>
+
+      <!-- Brightness Control -->
+      <div class="control-group">
+        <label class="control-label">
+          <span>Parlaklık</span>
+          <span class="control-value" id="floatBrightnessValue">100%</span>
+        </label>
+        <div class="control-input">
+          <button class="quick-btn" id="brightnessDecBtn">-</button>
+          <input type="range" id="floatBrightnessSlider" min="0" max="200" step="10" value="100" class="compact-slider">
+          <button class="quick-btn" id="brightnessIncBtn">+</button>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="action-btn" id="resetBtn" title="Tümünü Sıfırla">
+          🔄 Reset
+        </button>
+        <button class="action-btn" id="openPopupBtn" title="Ana Panel">
+          ⚙️ Ayarlar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../ui/floatingPanel.js"></script>
+</body>
+</html>

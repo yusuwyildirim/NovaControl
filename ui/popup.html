@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaControl - Video Kontrol Paneli</title>
+  <link rel="stylesheet" href="../styles/popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="logo">
+        <img src="../assets/icon/icon48.png" alt="NovaControl" class="logo-icon">
+        <h1 class="logo-text">NovaControl</h1>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-button" title="Dark/Light Mode">
+          <span class="icon">🌙</span>
+        </button>
+        <button id="settingsBtn" class="icon-button" title="Ayarlar">
+          <span class="icon">⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Video Seçici (çoklu video senaryosu) -->
+    <section class="video-selector" id="videoSelector" style="display: none;">
+      <label>Aktif Video:</label>
+      <select id="videoSelect" class="custom-select">
+        <option value="">Video seçin...</option>
+      </select>
+    </section>
+
+    <!-- Ana Kontroller -->
+    <main class="controls-container">
+      
+      <!-- Hız Kontrolü -->
+      <section class="control-section">
+        <div class="control-header">
+          <h2 class="control-title">Oynatma Hızı</h2>
+          <span class="control-value" id="speedValue">1.0x</span>
+        </div>
+        <div class="slider-container">
+          <input type="range" id="speedSlider" class="custom-slider" 
+                 min="0.1" max="10" step="0.1" value="1.0">
+          <div class="slider-labels">
+            <span>0.1x</span>
+            <span>5.0x</span>
+            <span>10.0x</span>
+          </div>
+        </div>
+        <div class="preset-buttons">
+          <button class="preset-btn" data-speed="0.25">0.25x</button>
+          <button class="preset-btn" data-speed="0.5">0.5x</button>
+          <button class="preset-btn" data-speed="1.0">1.0x</button>
+          <button class="preset-btn" data-speed="1.5">1.5x</button>
+          <button class="preset-btn" data-speed="2.0">2.0x</button>
+          <button class="preset-btn" data-speed="4.0">4.0x</button>
+          <button class="preset-btn" data-speed="10.0">10.0x</button>
+        </div>
+      </section>
+
+      <!-- Ses Kontrolü -->
+      <section class="control-section">
+        <div class="control-header">
+          <h2 class="control-title">Ses Seviyesi (Boost)</h2>
+          <span class="control-value" id="volumeValue">100%</span>
+        </div>
+        <div class="slider-container">
+          <input type="range" id="volumeSlider" class="custom-slider" 
+                 min="100" max="1000" step="50" value="100">
+          <div class="slider-labels">
+            <span>100%</span>
+            <span>550%</span>
+            <span>1000%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Görüntü Filtreleri -->
+      <section class="control-section">
+        <div class="control-header">
+          <h2 class="control-title">Görsel Ayarlar</h2>
+          <button id="resetFiltersBtn" class="reset-btn">Sıfırla</button>
+        </div>
+        
+        <!-- Parlaklık -->
+        <div class="filter-control">
+          <label>Parlaklık <span id="brightnessValue">100%</span></label>
+          <input type="range" id="brightnessSlider" class="custom-slider" 
+                 min="0" max="200" step="5" value="100">
+        </div>
+
+        <!-- Kontrast -->
+        <div class="filter-control">
+          <label>Kontrast <span id="contrastValue">100%</span></label>
+          <input type="range" id="contrastSlider" class="custom-slider" 
+                 min="0" max="200" step="5" value="100">
+        </div>
+
+        <!-- Saturation -->
+        <div class="filter-control">
+          <label>Renk Canlılığı <span id="saturationValue">100%</span></label>
+          <input type="range" id="saturationSlider" class="custom-slider" 
+                 min="0" max="200" step="5" value="100">
+        </div>
+
+        <!-- Preset Filtreler -->
+        <div class="filter-presets">
+          <label>Filtre Presetleri:</label>
+          <div class="preset-grid">
+            <button class="filter-preset-btn active" data-preset="none">Normal</button>
+            <button class="filter-preset-btn" data-preset="night">🌙 Gece</button>
+            <button class="filter-preset-btn" data-preset="cinema">🎬 Sinema</button>
+            <button class="filter-preset-btn" data-preset="vivid">✨ Canlı</button>
+            <button class="filter-preset-btn" data-preset="grayscale">⚫ S/B</button>
+            <button class="filter-preset-btn" data-preset="warm">🔥 Sıcak</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Site Profili bölümü kaldırıldı -->
+
+    </main>
+
+    <!-- Footer Actions -->
+    <footer class="popup-footer">
+      <button id="resetAllBtn" class="footer-btn danger">
+        🔄 Tümünü Sıfırla
+      </button>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

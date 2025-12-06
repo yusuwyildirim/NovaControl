@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "NovaControl",
+  "version": "2.0.0",
+  "description": "HTML5 video oynatıcılarını gelişmiş kontrollerle yönetin: 10x hız, 1000% ses boost, görsel filtreler ve daha fazlası.",
+  "author": "NovaControl Team",
+  
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  
+  "host_permissions": [
+    "*://*/*"
+  ],
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["scripts/contentScript.js"],
+      "all_frames": false
+    }
+  ],
+  
+  "action": {
+    "default_popup": "ui/popup.html",
+    "default_icon": {
+      "16": "assets/icon/icon16.png",
+      "48": "assets/icon/icon48.png",
+      "128": "assets/icon/icon128.png"
+    },
+    "default_title": "NovaControl - Video Kontrol Paneli"
+  },
+  
+  "icons": {
+    "16": "assets/icon/icon16.png",
+    "48": "assets/icon/icon48.png",
+    "128": "assets/icon/icon128.png"
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ui/floatingPanel.html",
+        "ui/floatingPanel.js",
+        "styles/*.css",
+        "engine/*.js",
+        "service/*.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
